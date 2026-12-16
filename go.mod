@@ -4,7 +4,7 @@ go 1.27.0
 
 require (
 	dario.cat/mergo v1.0.2
-	github.com/OpenSlides/openslides-go v0.0.0-20261211155739-41009a1cfe1e
+	github.com/OpenSlides/openslides-go v0.0.0-20261216193030-b04a4fec590c
 	github.com/ghodss/yaml v1.0.0
 	github.com/schollz/progressbar/v3 v3.19.1
 	github.com/shopspring/decimal v1.6.0
