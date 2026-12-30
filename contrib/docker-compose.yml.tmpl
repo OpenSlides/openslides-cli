@@ -74,9 +74,11 @@ services:
     {{- if .enableAutoHTTPS }}
       ENABLE_AUTO_HTTPS: 1
     {{- end }}
+    {{- if not .disableNetworkSeparation }}
     networks:
       - uplink
       - frontend
+    {{- end }}
     ports:
       - {{ or .host "127.0.0.1" }}:{{ or .port "8000" }}:8000
     {{- if .enableLocalHTTPS }}
@@ -103,8 +105,10 @@ services:
     environment:
       << : *default-environment
       {{- with .services.client.environment }}{{ marshalContent 6 . }}{{- end }}
+    {{- if not .disableNetworkSeparation }}
     networks:
       - frontend
+    {{- end }}
     {{- with .services.client.additionalContent }}{{ marshalContent 4 . }}{{ end }}
 
   backendAction:
@@ -120,10 +124,12 @@ services:
       << : *default-environment
       {{- with .services.backendAction.environment }}{{ marshalContent 6 . }}{{- end }}
       OPENSLIDES_BACKEND_COMPONENT: action
+    {{- if not .disableNetworkSeparation }}
     networks:
       - frontend
       - data
       - email
+    {{- end }}
     secrets:
       - auth_token_key
       - auth_cookie_key
@@ -142,9 +148,11 @@ services:
       << : *default-environment
       {{- with .services.backendPresenter.environment }}{{ marshalContent 6 . }}{{- end }}
       OPENSLIDES_BACKEND_COMPONENT: presenter
+    {{- if not .disableNetworkSeparation }}
     networks:
       - frontend
       - data
+    {{- end }}
     secrets:
       - auth_token_key
       - auth_cookie_key
@@ -161,9 +169,11 @@ services:
       << : *default-environment
       {{- with .services.backendManage.environment }}{{ marshalContent 6 . }}{{- end }}
       OPENSLIDES_BACKEND_COMPONENT: action
+    {{- if not .disableNetworkSeparation }}
     networks:
       - data
       - email
+    {{- end }}
     {{- if not .disableBackendManageForward }}
     ports:
       - 127.0.0.1:{{ or .backendManagePort "9002" }}:9002
@@ -188,8 +198,10 @@ services:
       POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
     volumes:
       - postgres-data:/var/lib/postgresql/data
+    {{- if not .disableNetworkSeparation }}
     networks:
       - data
+    {{- end }}
     secrets:
       - postgres_password
     {{- with .services.postgres.additionalContent }}{{ marshalContent 4 . }}{{- end }}
@@ -204,9 +216,11 @@ services:
     environment:
       << : *default-environment
       {{- with .services.autoupdate.environment }}{{ marshalContent 6 . }}{{- end }}
+    {{- if not .disableNetworkSeparation }}
     networks:
       - frontend
       - data
+    {{- end }}
     secrets:
       - auth_token_key
       - auth_cookie_key
@@ -224,9 +238,11 @@ services:
     environment:
       << : *default-environment
       {{- with .services.search.environment }}{{ marshalContent 6 . }}{{- end }}
+    {{- if not .disableNetworkSeparation }}
     networks:
       - frontend
       - data
+    {{- end }}
     secrets:
       - auth_token_key
       - auth_cookie_key
@@ -245,9 +261,11 @@ services:
     environment:
       << : *default-environment
       {{- with .services.projector.environment }}{{ marshalContent 6 . }}{{- end }}
+    {{- if not .disableNetworkSeparation }}
     networks:
       - frontend
       - data
+    {{- end }}
     secrets:
       - auth_token_key
       - auth_cookie_key
@@ -264,9 +282,11 @@ services:
     environment:
       << : *default-environment
       {{- with .services.auth.environment }}{{ marshalContent 6 . }}{{- end }}
+    {{- if not .disableNetworkSeparation }}
     networks:
       - frontend
       - data
+    {{- end }}
     secrets:
       - auth_token_key
       - auth_cookie_key
@@ -286,9 +306,11 @@ services:
     environment:
       << : *default-environment
       {{- with .services.vote.environment }}{{ marshalContent 6 . }}{{- end }}
+    {{- if not .disableNetworkSeparation }}
     networks:
       - frontend
       - data
+    {{- end }}
     secrets:
       - auth_token_key
       - auth_cookie_key
@@ -301,8 +323,10 @@ services:
     environment:
       << : *default-environment
       {{- with .services.redis.environment }}{{ marshalContent 6 . }}{{- end }}
+    {{- if not .disableNetworkSeparation }}
     networks:
       - data
+    {{- end }}
     {{- with .services.redis.additionalContent }}{{ marshalContent 4 . }}{{- end }}
 
   media:
@@ -314,9 +338,11 @@ services:
     environment:
       << : *default-environment
       {{- with .services.media.environment }}{{ marshalContent 6 . }}{{- end }}
+    {{- if not .disableNetworkSeparation }}
     networks:
       - frontend
       - data
+    {{- end }}
     secrets:
       - auth_token_key
       - auth_cookie_key
@@ -333,15 +359,18 @@ services:
     environment:
       << : *default-environment
       {{- with .services.icc.environment }}{{ marshalContent 6 . }}{{- end }}
+    {{- if not .disableNetworkSeparation }}
     networks:
       - frontend
       - data
+    {{- end }}
     secrets:
       - auth_token_key
       - auth_cookie_key
       - postgres_password
     {{- with .services.icc.additionalContent }}{{ marshalContent 4 . }}{{- end }}
 
+{{- if not .disableNetworkSeparation }}
 networks:
   uplink:
     internal: false
@@ -351,6 +380,7 @@ networks:
     internal: true
   data:
     internal: true
+{{- end }}
 
 {{- if not .disablePostgres }}
 

@@ -11,6 +11,7 @@ port: 8000
 disablePostgres: false
 disableDependsOn: false
 disableBackendManageForward: false
+disableNetworkSeparation: false
 enableLocalHTTPS: true
 enableAutoHTTPS: false
 
